@@ -23,13 +23,13 @@ def check_withdrawal_rules(amount):
     total_deduction = amount + fee
 
     if amount % 50000 != 0:
-        return "INVALID_AMOUNT", fee, total_deduction
+        return "invalid_amount", fee, total_deduction
 
     if total_deduction > user_account_balance:
         return "INSUFFICIENT_FUNDS", fee, total_deduction
 
     if amount > atm_vault_balance:
-        return "ATM_OUT_OF_CASH", fee, total_deduction
+        return "atm_out_of_cash", fee, total_deduction
 
     return "OK", fee, total_deduction
 
